@@ -27,12 +27,12 @@ public class CocheDaoJDBC implements ICocheDAO {
     public List<Coche> obtenerCochesPorMarca(String marca) {
         List<Coche> lista = new ArrayList<>();
 
-        String sqlAll = "SELECT id, marca, modelo, cilindrada FROM coche";
-        String sqlByMarca = "SELECT id, marca, modelo, cilindrada FROM coche WHERE LOWER(marca) = LOWER(?)";
+        String sqlConsultaTodosCoches = "SELECT identificador, marca, modelo, cilindrada FROM T_COCHE";
+        String sqlConsultaCochesPorMarca = "SELECT identificador, marca, modelo, cilindrada FROM T_COCHE WHERE LOWER(marca) = LOWER(?)";
 
         try (Connection conexion = dataSource.getConnection();
-                PreparedStatement ps = (marca == null || marca.isBlank()) ? conexion.prepareStatement(sqlAll)
-                        : conexion.prepareStatement(sqlByMarca);) {
+                PreparedStatement ps = (marca == null || marca.isBlank()) ? conexion.prepareStatement(sqlConsultaTodosCoches)
+                        : conexion.prepareStatement(sqlConsultaCochesPorMarca);) {
 
             if (marca != null && !marca.isBlank()) {
                 ps.setString(1, marca);
@@ -41,7 +41,7 @@ public class CocheDaoJDBC implements ICocheDAO {
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     Coche c = new Coche();
-                    c.setId(rs.getInt("id"));
+                    c.setId(rs.getInt("identificador"));
                     c.setMarca(rs.getString("marca"));
                     c.setModelo(rs.getString("modelo"));
                     c.setCilindrada(rs.getInt("cilindrada"));
@@ -58,7 +58,7 @@ public class CocheDaoJDBC implements ICocheDAO {
 
     @Override
     public Coche crearCoche(Coche coche) {
-        String insertSQL = "INSERT INTO coche (marca, modelo, cilindrada) VALUES (?, ?, ?)";
+        String insertSQL = "INSERT INTO T_COCHE (marca, modelo, cilindrada) VALUES (?, ?, ?)";
 
         try (Connection conexion = dataSource.getConnection();
                 PreparedStatement ps = conexion.prepareStatement(insertSQL, Statement.RETURN_GENERATED_KEYS);) {

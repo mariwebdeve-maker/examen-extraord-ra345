@@ -1,21 +1,11 @@
 package org.lapaloma.examen.aaee.vo;
 
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Positive;
-
 public class Coche {
 
     private Integer id;
 
-    @NotBlank(message = "Marca es obligatoria")
     private String marca;
-
-    @NotBlank(message = "Modelo es obligatorio")
     private String modelo;
-
-    @NotNull(message = "Cilindrada es obligatoria")
-    @Positive(message = "Cilindrada debe ser mayor que 0")
     private Integer cilindrada;
 
     public Coche() {}
