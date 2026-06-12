@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:9.0
+    container_name: mysql_mjb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_seguro
+      MYSQL_DATABASE: concesionario_mjb
+      MYSQL_USER: extra_concesionario
+      MYSQL_PASSWORD: root
+    ports:
+      - "6633:3306"
+    volumes:
+      - mysql_data_mjb:/var/lib/mysql
+
+  app:
+    image: ghcr.io/mariwebdeve-maker/examen-extraord-ra345:latest
+    container_name: api_concesionario_mjb
+    restart: always
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    depends_on:
+      - db
+
+volumes:
+  mysql_data_mjb:
+    driver: local
