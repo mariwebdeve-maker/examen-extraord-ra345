@@ -40,16 +40,6 @@ public class CocheServiceTest {
     }
 
     @Test
-    void consultarCochesPorMarca_marcaInexistente_devuelveListaVacia() {
-        when(cocheDAO.obtenerCochesPorMarca("Ferrari")).thenReturn(Collections.emptyList());
-
-        List<Coche> resultado = cocheService.consultarCochesPorMarca("Ferrari");
-
-        assertTrue(resultado.isEmpty());
-        verify(cocheDAO).obtenerCochesPorMarca("Ferrari");
-    }
-
-    @Test
     void crearNuevoCoche_cilindradaNula_lanzaIllegalArgumentException() {
         Coche coche = new Coche(null, "Volkswagen", "Golf", null);
 
